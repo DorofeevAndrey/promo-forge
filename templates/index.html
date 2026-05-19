@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromoForge - Promo Code Generator & Validator</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔥 PromoForge</h1>
+            <p class="subtitle">Generate and validate promo codes instantly</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Generate Promo Code Section -->
+            <section class="card">
+                <h2>Generate Promo Code</h2>
+                <form id="generateForm">
+                    <div class="form-group">
+                        <label for="discountPercent">Discount Percent (1-100)</label>
+                        <input
+                            type="number"
+                            id="discountPercent"
+                            name="discountPercent"
+                            min="1"
+                            max="100"
+                            required
+                            placeholder="e.g., 20"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expirationDate">Expiration Date</label>
+                        <input
+                            type="date"
+                            id="expirationDate"
+                            name="expirationDate"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="usageLimit">Usage Limit</label>
+                        <input
+                            type="number"
+                            id="usageLimit"
+                            name="usageLimit"
+                            min="1"
+                            required
+                            placeholder="e.g., 100"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Generate Code</button>
+                </form>
+
+                <!-- Generated Code Display -->
+                <div id="generatedCodeSection" class="generated-code" style="display: none;">
+                    <h3>Generated Code:</h3>
+                    <div class="code-display">
+                        <span id="generatedCode" class="promo-code"></span>
+                        <button id="copyBtn" class="btn btn-secondary">Copy</button>
+                    </div>
+                    <div id="codeDetails" class="code-details"></div>
+                </div>
+            </section>
+
+            <!-- Validate Promo Code Section -->
+            <section class="card">
+                <h2>Validate Promo Code</h2>
+                <form id="validateForm">
+                    <div class="form-group">
+                        <label for="promoCode">Enter Promo Code</label>
+                        <input
+                            type="text"
+                            id="promoCode"
+                            name="promoCode"
+                            required
+                            placeholder="e.g., ABC123XY"
+                            style="text-transform: uppercase;"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Validate</button>
+                </form>
+
+                <!-- Validation Result -->
+                <div id="validationResult" style="display: none;"></div>
+            </section>
+
+            <!-- Active Promo Codes List -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>Active Promo Codes</h2>
+                    <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                </div>
+                <div id="promoCodesList" class="promo-list">
+                    <p class="loading">Loading promo codes...</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Message Toast -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
